@@ -16,32 +16,32 @@ Edit `configs/autoq_pipeline.example.json` to set the dataset paths, model paths
 
 1. Generate multiple questioner-solver dialogue candidates for each training problem.
 
-```bash
-python simulate-conversations/generate_dialogues.py --config configs/autoq_pipeline.example.json
-```
+   ```bash
+   python simulate-conversations/generate_dialogues.py --config configs/autoq_pipeline.example.json
+   ```
 
-1. Select the representative dialogue for each problem by answer-consensus voting.
+2. Select the representative dialogue for each problem by answer-consensus voting.
 
-```bash
-python "responses evaluation/vote_dialogues.py" --config configs/autoq_pipeline.example.json
-```
+   ```bash
+   python "responses evaluation/vote_dialogues.py" --config configs/autoq_pipeline.example.json
+   ```
 
-1. Convert the selected dialogues into turn-level questioner SFT samples.
+3. Convert the selected dialogues into turn-level questioner SFT samples.
 
-```bash
-python train/sft/train/build_questioner_sft.py --config configs/autoq_pipeline.example.json
-```
+   ```bash
+   python train/sft/train/build_questioner_sft.py --config configs/autoq_pipeline.example.json
+   ```
 
-1. Fine-tune the questioner on the constructed SFT dataset.
+4. Fine-tune the questioner on the constructed SFT dataset.
 
-```bash
-python train/sft/train/train_sft.py --config configs/autoq_pipeline.example.json
-```
+   ```bash
+   python train/sft/train/train_sft.py --config configs/autoq_pipeline.example.json
+   ```
 
-1. Evaluate the trained questioner and configured baselines on the test set.
+5. Evaluate the trained questioner and configured baselines on the test set.
 
-```bash
-python train/sft/train/evaluate_questioner.py --config configs/autoq_pipeline.example.json
-```
+   ```bash
+   python train/sft/train/evaluate_questioner.py --config configs/autoq_pipeline.example.json
+   ```
 
 Generated data and evaluation results are written to `autoq-artifacts/`. Trained checkpoints are written to the `output_dir` configured in `configs/autoq_pipeline.example.json`.
