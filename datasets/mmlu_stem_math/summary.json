@@ -1,0 +1,12 @@
+{
+  "source": "Qwen2.5-Math-main\\evaluation\\data\\mmlu_stem\\test.jsonl",
+  "output": "mmlu_stem_math\\test.jsonl",
+  "subjects": {
+    "abstract_algebra": 100,
+    "high_school_mathematics": 270,
+    "high_school_statistics": 216,
+    "elementary_mathematics": 378,
+    "college_mathematics": 100
+  },
+  "total": 1064
+}
